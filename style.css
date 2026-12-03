@@ -143,6 +143,7 @@ nav {
 .nav-logo span { color: var(--accent); }
 
 nav ul {
+  align-items: center;
   display: flex;
   gap: 1.5rem;
   list-style: none;
@@ -635,7 +636,7 @@ h1 {
   font-size: 0.85rem;
 }
 
-.skills-extra span {
+.skills-extra-label {
   color: var(--accent2);
   font-family: 'Space Mono', monospace;
   font-size: 0.75rem;
@@ -665,7 +666,7 @@ footer {
   margin: 0 auto;
 }
 
-.footer-inner p {
+.footer-inner > p {
   color: var(--muted);
   margin-bottom: 2rem;
   font-size: 0.95rem;
@@ -805,3 +806,341 @@ footer {
     font-size: 0.75rem;
   }
 }
+/* ==========================================================================
+   ÍCONES SVG (substituem o Font Awesome — nenhum arquivo externo)
+   ========================================================================== */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   IDIOMA (PT / EN)
+   Cada texto existe nas duas línguas; o atributo data-lang no <html>
+   decide qual aparece.
+   ========================================================================== */
+html:not([data-lang="en"]) body [lang="en"],
+html[data-lang="en"] body [lang="pt-BR"] {
+  display: none !important;
+}
+
+.lang-toggle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent2);
+  background: rgba(123, 92, 240, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+  background: rgba(123, 92, 240, 0.22);
+}
+
+.nav-logo { text-decoration: none; }
+
+.mt { margin-top: 1rem; }
+
+/* Link "ler estudo de caso" no card em destaque */
+.project-more {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent2);
+  margin-top: 0.25rem;
+}
+
+.project-card:hover .project-more { text-decoration: underline; }
+
+@media (min-width: 900px) {
+  .project-featured .project-thumb { grid-row: 1 / span 5; }
+}
+
+/* ==========================================================================
+   FORMULÁRIO DE CONTATO
+   ========================================================================== */
+.footer-intro { margin-bottom: 2rem; }
+
+.contact-form {
+  text-align: left;
+  display: grid;
+  gap: 1rem;
+  margin: 0 auto 2.5rem;
+  padding: 1.75rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.field { display: grid; gap: 0.4rem; }
+
+.field-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-form textarea { resize: vertical; min-height: 120px; }
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(123, 92, 240, 0.2);
+}
+
+.contact-form .btn { justify-self: start; }
+.contact-form .btn:disabled { opacity: 0.6; cursor: wait; }
+
+.hp-field { position: absolute; left: -9999px; }
+
+.form-status { font-size: 0.88rem; min-height: 1.2em; margin: 0; }
+.form-status.ok { color: var(--green); }
+.form-status.erro { color: #f87171; }
+
+/* ==========================================================================
+   ESTUDO DE CASO (orcamento.html)
+   ========================================================================== */
+.case-hero,
+.case-section {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.case-hero { padding-top: 9rem; padding-bottom: 3rem; }
+.case-section { padding-top: 4rem; padding-bottom: 2rem; }
+
+.case-hero h1 { margin-bottom: 1.5rem; }
+.case-hero .name-highlight { display: inline; }
+
+.case-lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-meta dt {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.case-meta dd { font-size: 0.9rem; color: var(--text); }
+
+.case-figure {
+  position: relative;
+  z-index: 1;
+  margin: 2.5rem auto 0;
+}
+
+.case-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.case-figure-wide { max-width: 1060px; padding: 0 1.5rem; }
+.case-figure-narrow { max-width: 520px; }
+
+.case-figure figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.case-prose p,
+.case-prose li {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.case-prose p + p { margin-top: 1rem; }
+
+.case-subtitle {
+  font-size: 1.05rem;
+  color: var(--accent2);
+  margin: 2rem 0 0.75rem;
+}
+
+.case-prose code,
+.decision-list code {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85em;
+  color: var(--accent2);
+  background: rgba(123, 92, 240, 0.12);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.feature {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+}
+
+.feature h3 { font-size: 0.98rem; margin-bottom: 0.4rem; }
+.feature p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+.decision-list {
+  list-style: none;
+  counter-reset: decisao;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.decision-list li {
+  counter-increment: decisao;
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.decision-list li::before {
+  content: counter(decisao, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem 0.45rem;
+}
+
+.decision-list h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+.decision-list p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+
+.code-card {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d14;
+}
+
+.code-card-head {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  overflow-x: auto;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.code-card .c { color: #6b6884; }
+.code-card .s { color: #86efac; }
+.code-card .k { color: var(--accent2); }
+.code-card .n { color: #fbbf24; }
+
+.check-list { list-style: none; display: grid; gap: 0.6rem; }
+.check-list li { position: relative; padding-left: 1.6rem; }
+.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.case-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.case-page footer { margin-top: 4rem; padding: 2.5rem 1.5rem; }
+
+/* Página de obrigado */
+.thanks {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .case-hero { padding-top: 10rem; }
+  .case-hero .hero-actions,
+  .case-cta { justify-content: flex-start; }
+}
+
+#contato .section-label { margin-bottom: 1rem; }
+#contato h2 { margin-bottom: 1.5rem; }

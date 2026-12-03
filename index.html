@@ -20,7 +20,6 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- CSS Externo -->
     <link rel="stylesheet" href="style.css">
@@ -28,15 +27,36 @@
     <title>Alexandre Pereira | Dev Full Stack</title>
 </head>
 <body>
+<!-- Ícones: Font Awesome Free (https://fontawesome.com) — licença CC BY 4.0 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z"/></symbol>
+<symbol id="i-boxes-stacked" viewBox="0 0 512 512"><path d="M224 0l0 64c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-64 32 0c35.3 0 64 28.7 64 64l0 128c0 5.5-.7 10.9-2 16l-252 0c-1.3-5.1-2-10.5-2-16l0-128c0-35.3 28.7-64 64-64l32 0zm96 512c-11.2 0-21.8-2.9-31-8 9.5-16.5 15-35.6 15-56l0-128c0-20.4-5.5-39.5-15-56 9.2-5.1 19.7-8 31-8l32 0 0 64c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-64 32 0c35.3 0 64 28.7 64 64l0 128c0 35.3-28.7 64-64 64l-128 0zM0 320c0-35.3 28.7-64 64-64l32 0 0 64c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-64 32 0c35.3 0 64 28.7 64 64l0 128c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 320z"/></symbol>
+<symbol id="i-bullseye" viewBox="0 0 512 512"><path d="M448 256a192 192 0 1 0 -384 0 192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+<symbol id="i-calculator" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM96 64l192 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L96 160c-17.7 0-32-14.3-32-32l0-32c0-17.7 14.3-32 32-32zm16 168a24 24 0 1 1 -48 0 24 24 0 1 1 48 0zm80 24a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm128-24a24 24 0 1 1 -48 0 24 24 0 1 1 48 0zM88 352a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm128-24a24 24 0 1 1 -48 0 24 24 0 1 1 48 0zm80 24a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM64 424c0-13.3 10.7-24 24-24l112 0c13.3 0 24 10.7 24 24s-10.7 24-24 24L88 448c-13.3 0-24-10.7-24-24zm232-24c13.3 0 24 10.7 24 24s-10.7 24-24 24-24-10.7-24-24 10.7-24 24-24z"/></symbol>
+<symbol id="i-code" viewBox="0 0 576 512"><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
+<symbol id="i-file-invoice-dollar" viewBox="0 0 384 512"><path d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM64 88c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L88 64C74.7 64 64 74.7 64 88zm0 96c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zm112 76l0 4c-28.8 .3-52 23.7-52 52.5 0 25.7 18.5 47.6 43.9 51.8l41.7 7c6 1 10.4 6.2 10.4 12.3 0 6.9-5.6 12.5-12.5 12.5L152 400c-11 0-20 9-20 20s9 20 20 20l24 0 0 4c0 11 9 20 20 20s20-9 20-20l0-4.7c25-4.1 44-25.7 44-51.8 0-25.7-18.5-47.6-43.9-51.8l-41.7-7c-6-1-10.4-6.2-10.4-12.3 0-6.9 5.6-12.5 12.5-12.5l47.5 0c11 0 20-9 20-20s-9-20-20-20l-8 0 0-4c0-11-9-20-20-20s-20 9-20 20z"/></symbol>
+<symbol id="i-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 512 512"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 576 512"><path d="M48 195.8l209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1C309 34.1 298.6 32 288 32s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160L0 456c0 13.3 10.7 24 24 24s24-10.7 24-24l0-260.2zm48 71.7L96 384c0 53 86 96 192 96s192-43 192-96l0-116.6-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol>
+<symbol id="i-list-check" viewBox="0 0 512 512"><path d="M133.8 36.3c10.9 7.6 13.5 22.6 5.9 33.4l-56 80c-4.1 5.8-10.5 9.5-17.6 10.1S52 158 47 153L7 113C-2.3 103.6-2.3 88.4 7 79S31.6 69.7 41 79l19.8 19.8 39.6-56.6c7.6-10.9 22.6-13.5 33.4-5.9zm0 160c10.9 7.6 13.5 22.6 5.9 33.4l-56 80c-4.1 5.8-10.5 9.5-17.6 10.1S52 318 47 313L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l19.8 19.8 39.6-56.6c7.6-10.9 22.6-13.5 33.4-5.9zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM64 376a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"/></symbol>
+<symbol id="i-paper-plane" viewBox="0 0 576 512"><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 448 512"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></symbol>
+<symbol id="i-user-astronaut" viewBox="0 0 448 512"><path d="M224 336c74.6 0 138.4-46.4 164-112l4 0c13.3 0 24-10.7 24-24l0-80c0-13.3-10.7-24-24-24l-4 0C362.4 30.4 298.6-16 224-16S85.6 30.4 60 96l-4 0c-13.3 0-24 10.7-24 24l0 80c0 13.3 10.7 24 24 24l4 0c25.6 65.6 89.4 112 164 112zM208 80l32 0c53 0 96 43 96 96s-43 96-96 96l-32 0c-53 0-96-43-96-96s43-96 96-96zM16 484.6C16 499.7 28.3 512 43.4 512l52.6 0 0-48c0-17.7 14.3-32 32-32l192 0c17.7 0 32 14.3 32 32l0 48 52.6 0c15.1 0 27.4-12.3 27.4-27.4 0-59.8-31.9-112.2-79.6-141-36.4 25.5-80.6 40.4-128.4 40.4s-92-14.9-128.4-40.4C47.9 372.4 16 424.8 16 484.6zM183.3 141.5c-.9-3.3-3.9-5.5-7.3-5.5s-6.4 2.2-7.3 5.5l-6 21.2-21.2 6c-3.3 .9-5.5 3.9-5.5 7.3s2.2 6.4 5.5 7.3l21.2 6 6 21.2c.9 3.3 3.9 5.5 7.3 5.5s6.4-2.2 7.3-5.5l6-21.2 21.2-6c3.3-.9 5.5-3.9 5.5-7.3s-2.2-6.4-5.5-7.3l-21.2-6-6-21.2zM152 488l0 24 48 0 0-24c0-13.3-10.7-24-24-24s-24 10.7-24 24zm120-24c-13.3 0-24 10.7-24 24l0 24 48 0 0-24c0-13.3-10.7-24-24-24z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+</svg>
 
     <!-- NAV -->
     <nav>
-        <div class="nav-logo"><span>A</span>lexandre<span>.</span>dev</div>
+        <a href="#" class="nav-logo"><span>A</span>lexandre<span>.</span>dev</a>
         <ul>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a></li>
+            <li><a href="#habilidades"><span lang="pt-BR">Habilidades</span><span lang="en">Skills</span></a></li>
+            <li><a href="#projetos"><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></a></li>
+            <li><a href="#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a></li>
+            <li><button class="lang-toggle" type="button" aria-label="Mudar idioma / Change language">EN</button></li>
         </ul>
     </nav>
 
@@ -44,59 +64,80 @@
     <div class="hero">
         <div class="hero-inner">
             <div>
-                <div class="hero-badge">Disponível para oportunidades</div>
+                <div class="hero-badge"><span lang="pt-BR">Disponível para oportunidades</span><span lang="en">Open to opportunities</span></div>
                 <h1>
                     Alexandre<br>
                     <span class="name-highlight">Pereira de Paula</span>
                 </h1>
                 <p class="hero-sub">// Dev Full Stack em formação &nbsp;·&nbsp; Uberlândia, MG</p>
-                <p class="hero-desc">
+                <p class="hero-desc" lang="pt-BR">
                     Vendo tecnologia de dia e construo as ferramentas que uso no trabalho.
                     Meu sistema de orçamentos com IA nasceu de um problema real do balcão — porque
                     entender o cliente é metade do código. Acadêmico de TI pela Unintese.
                 </p>
+                <p class="hero-desc" lang="en">
+                    I sell tech by day and build the tools I use at work.
+                    My AI-powered quote system was born from a real problem at the sales counter — because
+                    understanding the customer is half the code. IT student at Unintese.
+                </p>
                 <div class="hero-actions">
                     <a href="#projetos" class="btn btn-primary">
-                        <i class="fas fa-code"></i> Ver projetos
+                        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> <span lang="pt-BR">Ver projetos</span><span lang="en">See projects</span>
                     </a>
                     <a href="#contato" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i> Entrar em contato
+                        <svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg> <span lang="pt-BR">Entrar em contato</span><span lang="en">Get in touch</span>
                     </a>
                 </div>
             </div>
             <div class="hero-photo-wrap">
-                <img src="perfil.jpg" alt="Foto de Alexandre Pereira" class="hero-photo">
+                <img src="perfil.jpg" alt="Alexandre Pereira" class="hero-photo" width="240" height="240">
             </div>
         </div>
     </div>
 
     <!-- SOBRE -->
     <section id="sobre">
-        <p class="section-label fade-up">01. sobre mim</p>
-        <h2 class="fade-up">Quem <span class="dim">sou eu</span></h2>
+        <p class="section-label fade-up">01. <span lang="pt-BR">sobre mim</span><span lang="en">about me</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">Quem <span class="dim">sou eu</span></span><span lang="en">Who <span class="dim">I am</span></span></h2>
         <div class="divider fade-up"></div>
 
         <div class="sobre-grid">
             <div class="sobre-card fade-up">
-                <h3><i class="fas fa-user-astronaut"></i> Apresentação</h3>
-                <p>
-                    Olá! Sou o Alexandre — vendedor de tecnologia na Online Shopping e acadêmico de TI 
-                    pela Unintese (2º semestre). Desde criança sou curioso: desmontava computadores 
+                <h3><svg class="icon" aria-hidden="true"><use href="#i-user-astronaut"/></svg> <span lang="pt-BR">Apresentação</span><span lang="en">Introduction</span></h3>
+                <p lang="pt-BR">
+                    Olá! Sou o Alexandre — vendedor de tecnologia na Online Shopping e acadêmico de TI
+                    pela Unintese (2º semestre). Desde criança sou curioso: desmontava computadores
                     sem saber montá-los de volta, pesquisava, aprendia. Esse espírito ainda me move.
                 </p>
-                <p style="margin-top: 1rem;">
-                    Fã de jogos e animes, encontrei no código uma forma de criar mundos. 
+                <p lang="en">
+                    Hi! I'm Alexandre — a tech salesperson at Online Shopping and an IT student
+                    at Unintese (2nd semester). I've been curious since I was a kid: I took computers apart
+                    without knowing how to put them back together, researched, learned. That drive still moves me.
+                </p>
+                <p class="mt" lang="pt-BR">
+                    Fã de jogos e animes, encontrei no código uma forma de criar mundos.
                     Hoje aplico essa paixão em projetos reais.
+                </p>
+                <p class="mt" lang="en">
+                    A fan of games and anime, I found in code a way to create worlds.
+                    Today I put that passion into real projects.
                 </p>
             </div>
             <div class="sobre-card fade-up">
-                <h3><i class="fas fa-bullseye"></i> Objetivo</h3>
-                <p>
-                    Me tornar um desenvolvedor Full Stack altamente qualificado, contribuindo 
+                <h3><svg class="icon" aria-hidden="true"><use href="#i-bullseye"/></svg> <span lang="pt-BR">Objetivo</span><span lang="en">Goal</span></h3>
+                <p lang="pt-BR">
+                    Me tornar um desenvolvedor Full Stack altamente qualificado, contribuindo
                     com o crescimento de empresas através de sistemas eficientes e bem arquitetados.
                 </p>
-                <p style="margin-top: 1rem;">
+                <p lang="en">
+                    To become a highly skilled Full Stack developer, helping companies grow
+                    through efficient, well-designed systems.
+                </p>
+                <p class="mt" lang="pt-BR">
                     Acredito na aprendizagem contínua — a tecnologia nunca para, e eu também não.
+                </p>
+                <p class="mt" lang="en">
+                    I believe in continuous learning — technology never stops, and neither do I.
                 </p>
             </div>
         </div>
@@ -104,35 +145,35 @@
         <div class="stats-row">
             <div class="stat-box fade-up">
                 <span class="num">2°</span>
-                <span class="lbl">Semestre TI</span>
+                <span class="lbl"><span lang="pt-BR">Semestre TI</span><span lang="en">IT semester</span></span>
             </div>
             <div class="stat-box fade-up">
                 <span class="num">5</span>
-                <span class="lbl">Projetos no GitHub</span>
+                <span class="lbl"><span lang="pt-BR">Projetos no GitHub</span><span lang="en">GitHub projects</span></span>
             </div>
             <div class="stat-box fade-up">
                 <span class="num">∞</span>
-                <span class="lbl">Curiosidade</span>
+                <span class="lbl"><span lang="pt-BR">Curiosidade</span><span lang="en">Curiosity</span></span>
             </div>
         </div>
     </section>
 
     <!-- HABILIDADES -->
     <section id="habilidades">
-        <p class="section-label fade-up">02. habilidades</p>
-        <h2 class="fade-up">Stack <span class="dim">& ferramentas</span></h2>
+        <p class="section-label fade-up">02. <span lang="pt-BR">habilidades</span><span lang="en">skills</span></p>
+        <h2 class="fade-up">Stack <span class="dim"><span lang="pt-BR">& ferramentas</span><span lang="en">& tools</span></span></h2>
         <div class="divider fade-up"></div>
 
         <div class="skills-grid">
             <div class="skill-card fade-up">
                 <span class="skill-icon">🌐</span>
                 <div class="skill-name">HTML</div>
-                <div class="skill-level">Estrutura Web</div>
+                <div class="skill-level"><span lang="pt-BR">Estrutura semântica</span><span lang="en">Semantic markup</span></div>
             </div>
             <div class="skill-card fade-up">
                 <span class="skill-icon">🎨</span>
                 <div class="skill-name">CSS</div>
-                <div class="skill-level">Estilização</div>
+                <div class="skill-level">Grid · Flexbox</div>
             </div>
             <div class="skill-card fade-up">
                 <span class="skill-icon">⚡</span>
@@ -147,76 +188,87 @@
             <div class="skill-card fade-up">
                 <span class="skill-icon">🐍</span>
                 <div class="skill-name">Python</div>
-                <div class="skill-level">Estudando</div>
+                <div class="skill-level"><span lang="pt-BR">Estudando</span><span lang="en">Learning</span></div>
             </div>
             <div class="skill-card fade-up">
                 <span class="skill-icon">🔧</span>
                 <div class="skill-name">Git & GitHub</div>
-                <div class="skill-level">Controle de versão</div>
+                <div class="skill-level"><span lang="pt-BR">Controle de versão</span><span lang="en">Version control</span></div>
             </div>
         </div>
-        <p class="skills-extra fade-up">
-            <span>Também:</span> montagem e manutenção de PCs · Excel · Word · vendas de tecnologia
+        <p class="skills-extra fade-up" lang="pt-BR">
+            <span class="skills-extra-label">Também:</span> montagem e manutenção de PCs · Excel · Word · vendas de tecnologia
+        </p>
+        <p class="skills-extra fade-up" lang="en">
+            <span class="skills-extra-label">Also:</span> PC building &amp; repair · Excel · Word · tech sales
         </p>
     </section>
 
     <!-- PROJETOS -->
     <section id="projetos">
-        <p class="section-label fade-up">03. projetos</p>
-        <h2 class="fade-up">O que <span class="dim">já construí</span></h2>
+        <p class="section-label fade-up">03. <span lang="pt-BR">projetos</span><span lang="en">projects</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">O que <span class="dim">já construí</span></span><span lang="en">What <span class="dim">I've built</span></span></h2>
         <div class="divider fade-up"></div>
 
         <!--
             DICA: quando publicar cada projeto (GitHub Pages / Netlify), troque o
-            link do card pelo link do site ao vivo e deixe o GitHub no ícone ↗.
+            link do card pelo link do site ao vivo.
         -->
         <div class="projects-grid">
-            <!-- Projeto em destaque -->
-            <a class="project-card project-featured fade-up" href="https://github.com/Accelerator13/Orcamento" target="_blank" rel="noopener">
+            <!-- Projeto em destaque: abre o estudo de caso -->
+            <a class="project-card project-featured fade-up" href="orcamento.html">
                 <img class="project-thumb" src="projetos/orcamento.webp" alt="Tela do sistema de orçamentos" width="800" height="500" loading="lazy">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-                    <span class="project-badge">Em uso real</span>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-file-invoice-dollar"/></svg></div>
+                    <span class="project-badge"><span lang="pt-BR">Em uso real</span><span lang="en">In real use</span></span>
                 </div>
-                <h3>Sistema de Orçamentos com IA</h3>
-                <p>
+                <h3><span lang="pt-BR">Sistema de Orçamentos com IA</span><span lang="en">AI-Powered Quote System</span></h3>
+                <p lang="pt-BR">
                     Ferramenta interna para a loja de informática onde trabalho: monta orçamentos a partir
                     de um catálogo de produtos, busca dados da empresa pelo CNPJ, guarda histórico e gera
                     mensagens para o cliente com IA (Gemini). A chave da API fica protegida num servidor
                     Node/Express, com testes automatizados.
                 </p>
+                <p lang="en">
+                    Internal tool for the computer store where I work: builds quotes from a product catalog,
+                    looks up companies by tax ID, keeps a history and writes customer messages with AI (Gemini).
+                    The API key is protected behind a Node/Express server, with automated tests.
+                </p>
                 <div class="project-tags">
                     <span class="tag">Node.js</span>
                     <span class="tag">Express</span>
                     <span class="tag">JavaScript</span>
-                    <span class="tag">API de IA</span>
-                    <span class="tag">Testes</span>
+                    <span class="tag"><span lang="pt-BR">API de IA</span><span lang="en">AI API</span></span>
+                    <span class="tag"><span lang="pt-BR">Testes</span><span lang="en">Tests</span></span>
                 </div>
+                <span class="project-more"><span lang="pt-BR">Ler o estudo de caso</span><span lang="en">Read the case study</span> →</span>
             </a>
 
             <a class="project-card fade-up" href="https://github.com/Accelerator13/Estoque" target="_blank" rel="noopener">
                 <img class="project-thumb" src="projetos/estoque.webp" alt="Tela do app de controle de estoque" width="800" height="500" loading="lazy">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-boxes-stacked"></i></div>
-                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-boxes-stacked"/></svg></div>
+                    <svg class="icon project-link-icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
                 </div>
-                <h3>Controle de Estoque</h3>
-                <p>Cadastro de produtos com busca e filtros, histórico de movimentações, alerta de estoque baixo, bloqueio por PIN e backup em JSON. Os dados ficam salvos no navegador.</p>
+                <h3><span lang="pt-BR">Controle de Estoque</span><span lang="en">Inventory Control</span></h3>
+                <p lang="pt-BR">App para o celular: lê código de barras pela câmera, dá entrada e saída com um toque, avisa quando o estoque está baixo e guarda o histórico. Tem bloqueio por PIN e backup em JSON.</p>
+                <p lang="en">Mobile app: scans barcodes with the camera, logs stock in and out with one tap, flags low stock and keeps a history. Includes a PIN lock and JSON backup.</p>
                 <div class="project-tags">
                     <span class="tag">JavaScript</span>
+                    <span class="tag"><span lang="pt-BR">Câmera</span><span lang="en">Camera</span></span>
                     <span class="tag">localStorage</span>
-                    <span class="tag">HTML/CSS</span>
                 </div>
             </a>
 
             <a class="project-card fade-up" href="https://github.com/Accelerator13/Gerenciador_Tarefas" target="_blank" rel="noopener">
                 <img class="project-thumb" src="projetos/tarefas.webp" alt="Tela do gerenciador de tarefas" width="800" height="500" loading="lazy">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-list-check"></i></div>
-                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-list-check"/></svg></div>
+                    <svg class="icon project-link-icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
                 </div>
-                <h3>Gerenciador de Tarefas</h3>
-                <p>App de tarefas com prioridades, filtros, barra de progresso e tema claro/escuro. Instalável no celular e funciona offline (PWA).</p>
+                <h3><span lang="pt-BR">Gerenciador de Tarefas</span><span lang="en">Task Manager</span></h3>
+                <p lang="pt-BR">App de tarefas com prioridades, filtros, barra de progresso e tema claro/escuro. Instalável no celular e funciona offline (PWA).</p>
+                <p lang="en">To-do app with priorities, filters, a progress bar and light/dark theme. Installable on phones and works offline (PWA).</p>
                 <div class="project-tags">
                     <span class="tag">JavaScript</span>
                     <span class="tag">PWA</span>
@@ -227,11 +279,12 @@
             <a class="project-card fade-up" href="https://github.com/Accelerator13/calculadora-simples" target="_blank" rel="noopener">
                 <img class="project-thumb" src="projetos/calculadora.webp" alt="Tela da calculadora" width="800" height="500" loading="lazy">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-calculator"></i></div>
-                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-calculator"/></svg></div>
+                    <svg class="icon project-link-icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
                 </div>
-                <h3>Calculadora</h3>
-                <p>Calculadora com as quatro operações, troca de operador, limite de dígitos e tratamento de erro (como divisão por zero).</p>
+                <h3><span lang="pt-BR">Calculadora</span><span lang="en">Calculator</span></h3>
+                <p lang="pt-BR">Calculadora com as quatro operações, troca de operador, limite de dígitos e tratamento de erro (como divisão por zero).</p>
+                <p lang="en">Calculator with the four operations, operator switching, a digit limit and error handling (such as division by zero).</p>
                 <div class="project-tags">
                     <span class="tag">JavaScript</span>
                     <span class="tag">DOM</span>
@@ -240,11 +293,12 @@
 
             <a class="project-card fade-up" href="https://github.com/Gestao-de-Performance/site-desenvolvido-em-aula-Accelerator13" target="_blank" rel="noopener">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg></div>
+                    <svg class="icon project-link-icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
                 </div>
-                <h3>Site Desenvolvido em Aula</h3>
-                <p>Primeiro site da faculdade: estrutura semântica em HTML e layout com CSS.</p>
+                <h3><span lang="pt-BR">Site Desenvolvido em Aula</span><span lang="en">Class Website Project</span></h3>
+                <p lang="pt-BR">Primeiro site da faculdade: estrutura semântica em HTML e layout com CSS.</p>
+                <p lang="en">My first college website: semantic HTML structure and CSS layout.</p>
                 <div class="project-tags">
                     <span class="tag">HTML</span>
                     <span class="tag">CSS</span>
@@ -257,8 +311,8 @@
 
             <a class="project-card fade-up" href="https://github.com/Accelerator13/Accelerator" target="_blank" rel="noopener">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-globe"></i></div>
-                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+                    <svg class="icon project-link-icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg>
                 </div>
                 <h3>Site do Canal Accelerator</h3>
                 <p>Descreva aqui o que o site faz e para quem ele é.</p>
@@ -272,10 +326,11 @@
             <!-- Em breve -->
             <div class="project-card project-soon fade-up">
                 <div class="project-header">
-                    <div class="project-icon"><i class="fas fa-plus"></i></div>
+                    <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></div>
                 </div>
-                <h3>Em breve...</h3>
-                <p>Novos projetos sendo desenvolvidos. Acompanhe meu GitHub para ficar por dentro!</p>
+                <h3><span lang="pt-BR">Em breve...</span><span lang="en">Coming soon...</span></h3>
+                <p lang="pt-BR">Novos projetos sendo desenvolvidos. Acompanhe meu GitHub para ficar por dentro!</p>
+                <p lang="en">New projects in the works. Follow my GitHub to stay up to date!</p>
             </div>
         </div>
     </section>
@@ -283,34 +338,68 @@
     <!-- CONTATO / FOOTER -->
     <footer id="contato">
         <div class="footer-inner">
-            <p class="section-label" style="margin-bottom: 1rem;">04. contato</p>
-            <h2 style="margin-bottom: 1.5rem;">Vamos <span class="dim">conversar?</span></h2>
-            <p>
-                Aberto a oportunidades, freelas e projetos colaborativos. 
-                Me mande uma mensagem em qualquer uma das redes abaixo!
+            <p class="section-label">04. <span lang="pt-BR">contato</span><span lang="en">contact</span></p>
+            <h2><span lang="pt-BR">Vamos <span class="dim">conversar?</span></span><span lang="en">Let's <span class="dim">talk?</span></span></h2>
+            <p class="footer-intro" lang="pt-BR">
+                Procuro meu primeiro estágio ou vaga júnior em desenvolvimento web, e também topo
+                freelas de sites. Me mande uma mensagem por aqui ou pelas redes abaixo!
             </p>
+            <p class="footer-intro" lang="en">
+                I'm looking for my first internship or junior web development role, and I'm also
+                open to website freelance work. Send me a message here or through the links below!
+            </p>
+
+            <!--
+                Formulário do Netlify Forms: as mensagens aparecem no painel da Netlify
+                (Site > Forms) e podem ser enviadas para o seu e-mail
+                (Site configuration > Notifications > Form submission notifications).
+            -->
+            <form class="contact-form" name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="empresa">
+                <input type="hidden" name="form-name" value="contato">
+                <p class="hp-field">
+                    <label>Não preencha / Don't fill: <input name="empresa" tabindex="-1" autocomplete="off"></label>
+                </p>
+                <div class="form-row">
+                    <label class="field">
+                        <span class="field-label"><span lang="pt-BR">Nome</span><span lang="en">Name</span></span>
+                        <input type="text" name="nome" required autocomplete="name" maxlength="100">
+                    </label>
+                    <label class="field">
+                        <span class="field-label">E-mail</span>
+                        <input type="email" name="email" required autocomplete="email" maxlength="150">
+                    </label>
+                </div>
+                <label class="field">
+                    <span class="field-label"><span lang="pt-BR">Mensagem</span><span lang="en">Message</span></span>
+                    <textarea name="mensagem" rows="5" required maxlength="2000"></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon" aria-hidden="true"><use href="#i-paper-plane"/></svg> <span lang="pt-BR">Enviar mensagem</span><span lang="en">Send message</span>
+                </button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
             <div class="social-links">
-                <a href="https://www.instagram.com/accelerator_131/" target="_blank" aria-label="Instagram" class="social-link">
-                    <i class="fab fa-instagram"></i>
+                <a href="https://www.instagram.com/accelerator_131/" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
+                    <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
                 </a>
-                <a href="https://github.com/Accelerator13" target="_blank" aria-label="GitHub" class="social-link">
-                    <i class="fab fa-github"></i>
+                <a href="https://github.com/Accelerator13" target="_blank" rel="noopener" aria-label="GitHub" class="social-link">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                 </a>
-                <a href="https://www.linkedin.com/in/alexandre-pereira-3a41b81a2" target="_blank" aria-label="LinkedIn" class="social-link">
-                    <i class="fab fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/alexandre-pereira-3a41b81a2" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
+                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
                 </a>
-                <a href="https://contate.me/5534998206404" target="_blank" aria-label="WhatsApp" class="social-link">
-                    <i class="fab fa-whatsapp"></i>
+                <a href="https://contate.me/5534998206404" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
                 </a>
                 <a href="mailto:alexandregrande782@gmail.com" aria-label="E-mail" class="social-link">
-                    <i class="fas fa-envelope"></i>
+                    <svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>
                 </a>
             </div>
-            <p class="footer-copy">© 2026 · Alexandre Pereira de Paula · Feito com 💜 e muito café</p>
+            <p class="footer-copy">© 2026 · Alexandre Pereira de Paula · <span lang="pt-BR">Feito com 💜 e muito café</span><span lang="en">Made with 💜 and lots of coffee</span></p>
         </div>
     </footer>
 
-    <!-- JS Externo -->
     <script src="script.js"></script>
 </body>
 </html>

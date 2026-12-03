@@ -12,6 +12,45 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
 /* --------------------------------------------------------------------------
+   0.1 IDIOMA (PT / EN)
+   Cada texto existe nas duas línguas no HTML (atributo lang="pt-BR" / lang="en").
+   O CSS esconde a língua que não está ativa. A escolha fica salva no navegador;
+   na primeira visita, quem usa o navegador em outra língua já vê em inglês.
+   -------------------------------------------------------------------------- */
+const LANG_KEY = 'portfolio-lang';
+
+const getSavedLang = () => {
+  try { return localStorage.getItem(LANG_KEY); } catch { return null; }
+};
+
+let currentLang = getSavedLang()
+  || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+
+const langListeners = [];
+
+const applyLang = (lang) => {
+  currentLang = lang;
+  const root = document.documentElement;
+  root.dataset.lang = lang;
+  root.lang = lang === 'en' ? 'en' : 'pt-BR';
+  document.querySelectorAll('.lang-toggle').forEach((btn) => {
+    btn.textContent = lang === 'en' ? 'PT' : 'EN';
+    btn.title = lang === 'en' ? 'Ver em português' : 'View in English';
+  });
+  langListeners.forEach((fn) => fn(lang));
+};
+
+applyLang(currentLang);
+
+document.querySelectorAll('.lang-toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const next = currentLang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem(LANG_KEY, next); } catch { /* sem armazenamento: só nesta visita */ }
+    applyLang(next);
+  });
+});
+
+/* --------------------------------------------------------------------------
    1. INTERSECTION OBSERVER — Fade-up animations
    -------------------------------------------------------------------------- */
 const observer = new IntersectionObserver(
@@ -160,22 +199,41 @@ document.addEventListener('mousemove', () => {
    4. TYPEWRITER EFFECT — Hero subtitle
    -------------------------------------------------------------------------- */
 const heroSub = document.querySelector('.hero-sub');
-if (heroSub && reduceMotion) {
-  heroSub.style.borderRight = 'none'; // texto fixo, sem cursor piscando
-}
-if (heroSub && !reduceMotion) {
-  const phrases = [
+const PHRASES = {
+  pt: [
     '// Dev Full Stack em formação · Uberlândia, MG',
     '// Vendedor de tecnologia que programa',
     '// JavaScript · Node.js · APIs de IA',
     '// Fã de jogos, animes e bom código',
-  ];
+  ],
+  en: [
+    '// Full Stack Dev in training · Uberlândia, Brazil',
+    '// A tech salesperson who codes',
+    '// JavaScript · Node.js · AI APIs',
+    '// Into games, anime and good code',
+  ],
+};
 
-  const baseText = heroSub.textContent;
+if (heroSub && reduceMotion) {
+  heroSub.style.borderRight = 'none'; // texto fixo, sem cursor piscando
+  const setStatic = (lang) => { heroSub.textContent = PHRASES[lang][0]; };
+  setStatic(currentLang);
+  langListeners.push(setStatic);
+}
+if (heroSub && !reduceMotion) {
+  const phrases = () => PHRASES[currentLang];
+
   let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
   let isPausing = false;
+
+  // Ao trocar o idioma, recomeça a digitação na nova língua
+  langListeners.push(() => {
+    phraseIndex = 0;
+    charIndex = 0;
+    isDeleting = false;
+  });
 
   heroSub.textContent = '';
   heroSub.style.borderRight = '2px solid var(--accent2)';
@@ -195,11 +253,11 @@ if (heroSub && !reduceMotion) {
   const type = () => {
     if (isPausing) return;
 
-    const currentPhrase = phrases[phraseIndex];
+    const currentPhrase = phrases()[phraseIndex];
 
     if (isDeleting) {
-      heroSub.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
+      charIndex = Math.max(charIndex - 1, 0);
+      heroSub.textContent = currentPhrase.substring(0, charIndex);
     } else {
       heroSub.textContent = currentPhrase.substring(0, charIndex + 1);
       charIndex++;
@@ -217,9 +275,9 @@ if (heroSub && !reduceMotion) {
       return;
     }
 
-    if (isDeleting && charIndex === 0) {
+    if (isDeleting && charIndex <= 0) {
       isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
+      phraseIndex = (phraseIndex + 1) % phrases().length;
       speed = 400;
     }
 
@@ -499,7 +557,58 @@ const navObserver = new IntersectionObserver(
 sections.forEach((s) => navObserver.observe(s));
 
 /* --------------------------------------------------------------------------
-   9. EASTER EGG — Console message for curious devs
+   9. FORMULÁRIO DE CONTATO — envio sem sair da página (Netlify Forms)
+   Se o JavaScript falhar, o formulário ainda funciona do jeito normal
+   e leva para obrigado.html.
+   -------------------------------------------------------------------------- */
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const statusEl = contactForm.querySelector('.form-status');
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const MSG = {
+    pt: {
+      sending: 'Enviando...',
+      ok: 'Mensagem enviada! Vou responder assim que possível.',
+      erro: 'Não consegui enviar agora. Tente de novo ou me chame no WhatsApp ou por e-mail.',
+    },
+    en: {
+      sending: 'Sending...',
+      ok: "Message sent! I'll get back to you as soon as possible.",
+      erro: "Couldn't send it right now. Please try again or reach me on WhatsApp or by e-mail.",
+    },
+  };
+
+  const setStatus = (key, type = '') => {
+    statusEl.textContent = MSG[currentLang][key];
+    statusEl.className = `form-status ${type}`;
+  };
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    setStatus('sending');
+
+    try {
+      const body = new URLSearchParams(new FormData(contactForm)).toString();
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      contactForm.reset();
+      setStatus('ok', 'ok');
+    } catch (err) {
+      console.error('Erro ao enviar o formulário:', err);
+      setStatus('erro', 'erro');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   10. EASTER EGG — Console message for curious devs
    -------------------------------------------------------------------------- */
 const styles = {
   logo: 'font-size: 18px; font-weight: bold; color: #c084fc; font-family: monospace;',

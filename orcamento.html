@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estudo de caso: sistema de orçamentos com IA feito por Alexandre Pereira para a loja de informática onde trabalha.">
+    <meta name="theme-color" content="#0a0a0f">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Sistema de Orçamentos com IA | Alexandre Pereira">
+    <meta property="og:description" content="Do balcão ao código: como construí a ferramenta de orçamentos que uso no trabalho.">
+    <meta property="og:url" content="https://portfolio-alexande051198.netlify.app/orcamento.html">
+    <meta property="og:image" content="https://portfolio-alexande051198.netlify.app/projetos/orcamento.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b5cf0'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Sistema de Orçamentos com IA | Alexandre Pereira</title>
+</head>
+<body class="case-page">
+<!-- Ícones: Font Awesome Free (https://fontawesome.com) — licença CC BY 4.0 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow-left" viewBox="0 0 512 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
+<symbol id="i-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+</svg>
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="nav-logo"><span>A</span>lexandre<span>.</span>dev</a>
+        <ul>
+            <li><a href="index.html#projetos"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span lang="pt-BR">Projetos</span><span lang="en">Projects</span></a></li>
+            <li><button class="lang-toggle" type="button" aria-label="Mudar idioma / Change language">EN</button></li>
+        </ul>
+    </nav>
+
+    <!--
+        DICA: este texto foi escrito a partir do código do projeto.
+        Ajuste com a sua história real — principalmente a seção "O contexto".
+        Se tiver números (ex.: "um orçamento levava 15 min, agora leva 3"), coloque!
+        Números reais são o que mais chama atenção de recrutador.
+    -->
+
+    <header class="case-hero">
+        <p class="section-label fade-up"><span lang="pt-BR">estudo de caso</span><span lang="en">case study</span></p>
+        <h1 class="fade-up">
+            <span lang="pt-BR">Sistema de Orçamentos <span class="name-highlight">com IA</span></span>
+            <span lang="en">AI-Powered <span class="name-highlight">Quote System</span></span>
+        </h1>
+        <p class="case-lead fade-up">
+            <span lang="pt-BR">Uma ferramenta interna para a loja de informática onde trabalho como vendedor — criada para resolver problemas que eu mesmo enfrentava no balcão.</span>
+            <span lang="en">An internal tool for the computer store where I work as a salesperson — built to solve problems I faced myself at the counter.</span>
+        </p>
+
+        <dl class="case-meta fade-up">
+            <div><dt lang="pt-BR">Papel</dt><dt lang="en">Role</dt><dd lang="pt-BR">Ideia, design e código</dd><dd lang="en">Idea, design and code</dd></div>
+            <div><dt lang="pt-BR">Stack</dt><dt lang="en">Stack</dt><dd>JavaScript · Node.js · Express · Gemini API</dd></div>
+            <div><dt lang="pt-BR">Ano</dt><dt lang="en">Year</dt><dd>2026</dd></div>
+        </dl>
+
+        <div class="hero-actions fade-up">
+            <a href="https://github.com/Accelerator13/Orcamento" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> <span lang="pt-BR">Ver o código</span><span lang="en">View the code</span>
+            </a>
+            <a href="index.html#contato" class="btn btn-outline">
+                <svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg> <span lang="pt-BR">Falar comigo</span><span lang="en">Get in touch</span>
+            </a>
+        </div>
+    </header>
+
+    <figure class="case-figure case-figure-wide fade-up">
+        <img src="projetos/orcamento.webp" alt="Tela principal do sistema de orçamentos" width="800" height="500">
+    </figure>
+
+    <!-- CONTEXTO -->
+    <section class="case-section">
+        <p class="section-label fade-up">01. <span lang="pt-BR">o contexto</span><span lang="en">the context</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">O problema <span class="dim">no balcão</span></span><span lang="en">The problem <span class="dim">at the counter</span></span></h2>
+        <div class="divider fade-up"></div>
+        <div class="case-prose fade-up">
+            <p lang="pt-BR">
+                Na loja, boa parte das vendas começa com um orçamento — muitas vezes para empresas, que pedem
+                razão social, CNPJ, lista de peças, condições de pagamento e prazo de entrega. Depois, o orçamento
+                quase sempre segue pelo WhatsApp e precisa de acompanhamento até o cliente fechar.
+            </p>
+            <p lang="en">
+                At the store, many sales start with a quote — often for companies, which need the legal name,
+                tax ID (CNPJ), parts list, payment terms and delivery time. The quote is then usually sent over
+                WhatsApp and needs follow-up until the customer closes the deal.
+            </p>
+            <p lang="pt-BR">
+                Eu queria montar orçamentos com aparência profissional em poucos cliques, sem redigitar dados
+                que já existem, e não perder de vista os orçamentos que ficaram sem resposta.
+            </p>
+            <p lang="en">
+                I wanted to build professional-looking quotes in a few clicks, without retyping data that
+                already exists, and keep track of quotes that never got an answer.
+            </p>
+        </div>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section class="case-section">
+        <p class="section-label fade-up">02. <span lang="pt-BR">a solução</span><span lang="en">the solution</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">O que <span class="dim">eu construí</span></span><span lang="en">What <span class="dim">I built</span></span></h2>
+        <div class="divider fade-up"></div>
+
+        <div class="feature-grid">
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">Itens com autocompletar</h3><h3 lang="en">Autocomplete items</h3>
+                <p lang="pt-BR">Ao digitar, o sistema sugere produtos do catálogo da loja e já preenche o preço. O catálogo é editável.</p>
+                <p lang="en">While typing, it suggests products from the store catalog and fills in the price. The catalog is editable.</p>
+            </div>
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">CNPJ automático</h3><h3 lang="en">Automatic company lookup</h3>
+                <p lang="pt-BR">Colando o CNPJ, a razão social vem da BrasilAPI. Os clientes ficam salvos num mini CRM.</p>
+                <p lang="en">Pasting a CNPJ fetches the company name from BrasilAPI. Customers are saved in a mini CRM.</p>
+            </div>
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">Pagamento e totais</h3><h3 lang="en">Payment and totals</h3>
+                <p lang="pt-BR">Subtotal e total em tempo real, com acréscimo automático conforme o número de parcelas.</p>
+                <p lang="en">Live subtotal and total, with automatic surcharge based on the number of installments.</p>
+            </div>
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">PDF e WhatsApp</h3><h3 lang="en">PDF and WhatsApp</h3>
+                <p lang="pt-BR">Layout pronto para impressão em A4 e envio direto para o WhatsApp do cliente, com link de pagamento.</p>
+                <p lang="en">Print-ready A4 layout and one-click sending to the customer's WhatsApp, with a payment link.</p>
+            </div>
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">Histórico e indicadores</h3><h3 lang="en">History and metrics</h3>
+                <p lang="pt-BR">Cada orçamento ganha código e status. Um painel mostra faturamento, ticket médio e taxa de conversão, e tem um botão de follow-up pelo WhatsApp.</p>
+                <p lang="en">Each quote gets a code and status. A dashboard shows revenue, average ticket and conversion rate, and has a one-click WhatsApp follow-up.</p>
+            </div>
+            <div class="feature fade-up">
+                <h3 lang="pt-BR">Mensagens com IA</h3><h3 lang="en">AI-written messages</h3>
+                <p lang="pt-BR">Descrevo o objetivo ("cobrar cliente sumido") e o tom, e a IA escreve uma mensagem pronta para o WhatsApp.</p>
+                <p lang="en">I describe the goal ("follow up with a quiet customer") and the tone, and the AI writes a ready-to-send WhatsApp message.</p>
+            </div>
+        </div>
+
+        <figure class="case-figure fade-up">
+            <img src="projetos/orcamento-itens.webp" alt="Tabela de itens do orçamento com totais e condições de pagamento" width="1100" height="672" loading="lazy">
+            <figcaption lang="pt-BR">Itens, totais e condições de pagamento calculados na hora.</figcaption>
+            <figcaption lang="en">Items, totals and payment terms calculated instantly.</figcaption>
+        </figure>
+    </section>
+
+    <!-- DECISÕES -->
+    <section class="case-section">
+        <p class="section-label fade-up">03. <span lang="pt-BR">decisões técnicas</span><span lang="en">technical decisions</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">Por que <span class="dim">foi feito assim</span></span><span lang="en">Why <span class="dim">it works this way</span></span></h2>
+        <div class="divider fade-up"></div>
+
+        <ol class="decision-list">
+            <li class="fade-up">
+                <h3 lang="pt-BR">A chave da IA nunca vai para o navegador</h3>
+                <h3 lang="en">The AI key never reaches the browser</h3>
+                <p lang="pt-BR">
+                    Se a chave da API ficasse no JavaScript da página, qualquer pessoa poderia copiá-la. Por isso criei
+                    um servidor Node/Express que recebe o pedido, chama o Gemini e devolve só o texto. A chave fica
+                    num arquivo <code>.env</code>, fora do código.
+                </p>
+                <p lang="en">
+                    If the API key lived in the page's JavaScript, anyone could copy it. So I built a Node/Express server
+                    that receives the request, calls Gemini and returns only the text. The key stays in a <code>.env</code>
+                    file, outside the code.
+                </p>
+            </li>
+            <li class="fade-up">
+                <h3 lang="pt-BR">Desconfiar de toda entrada</h3>
+                <h3 lang="en">Never trust input</h3>
+                <p lang="pt-BR">
+                    O servidor limita o tamanho do pedido (10 KB) e do objetivo (300 caracteres), cancela a chamada à IA
+                    depois de 15 segundos e sempre responde com uma mensagem de erro clara, sem expor detalhes internos.
+                </p>
+                <p lang="en">
+                    The server caps request size (10 KB) and the goal text (300 characters), cancels the AI call after
+                    15 seconds and always answers with a clear error message, never exposing internals.
+                </p>
+            </li>
+            <li class="fade-up">
+                <h3 lang="pt-BR">Corrigir uma falha que eu mesmo criei</h3>
+                <h3 lang="en">Fixing a flaw I introduced myself</h3>
+                <p lang="pt-BR">
+                    A primeira versão servia a pasta inteira do projeto — inclusive o próprio <code>server.js</code>.
+                    Troquei por rotas que liberam só os arquivos públicos e adicionei cabeçalhos de segurança.
+                </p>
+                <p lang="en">
+                    The first version served the whole project folder — including <code>server.js</code> itself.
+                    I replaced it with routes that expose only public files and added security headers.
+                </p>
+            </li>
+            <li class="fade-up">
+                <h3 lang="pt-BR">Testes para não voltar atrás</h3>
+                <h3 lang="en">Tests so it stays fixed</h3>
+                <p lang="pt-BR">
+                    Com o test runner nativo do Node, escrevi testes que garantem que a página carrega com os cabeçalhos
+                    de segurança, que o <code>server.js</code> não fica acessível e que pedidos vazios são recusados.
+                </p>
+                <p lang="en">
+                    Using Node's built-in test runner, I wrote tests ensuring the page loads with security headers,
+                    that <code>server.js</code> is not reachable and that empty requests are rejected.
+                </p>
+            </li>
+            <li class="fade-up">
+                <h3 lang="pt-BR">Simples de rodar na loja</h3>
+                <h3 lang="en">Easy to run at the store</h3>
+                <p lang="pt-BR">
+                    Os dados ficam no próprio navegador (<code>localStorage</code>), com exportação e importação de backup
+                    em JSON. Sem banco de dados para configurar: basta <code>npm start</code>.
+                </p>
+                <p lang="en">
+                    Data lives in the browser (<code>localStorage</code>), with JSON backup export and import. No database
+                    to set up: just <code>npm start</code>.
+                </p>
+            </li>
+        </ol>
+
+        <div class="code-card fade-up">
+            <div class="code-card-head">server.js <span lang="pt-BR">· trecho simplificado</span><span lang="en">· simplified excerpt</span></div>
+<pre><code><span class="c">// O navegador chama /api/gerar-mensagem; a chave fica só aqui no servidor</span>
+app.post(<span class="s">"/api/gerar-mensagem"</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> { objetivo, tom } = req.body || {};
+  <span class="k">if</span> (!objetivo?.trim() || objetivo.length &gt; <span class="n">300</span>) {
+    <span class="k">return</span> res.status(<span class="n">400</span>).json({ erro: <span class="s">"Objetivo inválido."</span> });
+  }
+
+  <span class="k">const</span> controle = <span class="k">new</span> AbortController();
+  setTimeout(() =&gt; controle.abort(), <span class="n">15000</span>); <span class="c">// desiste após 15s</span>
+
+  <span class="k">const</span> resposta = <span class="k">await</span> fetch(urlGemini(process.env.GEMINI_API_KEY), {
+    method: <span class="s">"POST"</span>,
+    body: JSON.stringify(montarPrompt(objetivo, tom)),
+    signal: controle.signal
+  });
+  res.json({ texto: extrairTexto(<span class="k">await</span> resposta.json()) });
+});</code></pre>
+        </div>
+
+        <figure class="case-figure case-figure-narrow fade-up">
+            <img src="projetos/orcamento-ia.webp" alt="Assistente de mensagens com IA" width="800" height="672" loading="lazy">
+            <figcaption lang="pt-BR">O assistente de mensagens: objetivo + tom → texto pronto para o WhatsApp.</figcaption>
+            <figcaption lang="en">The message assistant: goal + tone → WhatsApp-ready text.</figcaption>
+        </figure>
+    </section>
+
+    <!-- APRENDIZADOS -->
+    <section class="case-section">
+        <p class="section-label fade-up">04. <span lang="pt-BR">aprendizados</span><span lang="en">takeaways</span></p>
+        <h2 class="fade-up"><span lang="pt-BR">O que <span class="dim">eu levo disso</span></span><span lang="en">What <span class="dim">I learned</span></span></h2>
+        <div class="divider fade-up"></div>
+
+        <div class="case-prose fade-up">
+            <ul class="check-list" lang="pt-BR">
+                <li>Conhecer o usuário de perto muda o produto: cada função saiu de uma situação real de venda.</li>
+                <li>Segurança não é um detalhe do final — uma chave exposta ou uma pasta aberta podem custar caro.</li>
+                <li>Testes automatizados dão coragem para mexer no código sem medo de quebrar o que já funcionava.</li>
+            </ul>
+            <ul class="check-list" lang="en">
+                <li>Knowing the user up close shapes the product: every feature came from a real sales situation.</li>
+                <li>Security is not a final touch — an exposed key or an open folder can be costly.</li>
+                <li>Automated tests give the confidence to change code without breaking what already worked.</li>
+            </ul>
+
+            <h3 class="case-subtitle" lang="pt-BR">Próximos passos</h3>
+            <h3 class="case-subtitle" lang="en">Next steps</h3>
+            <p lang="pt-BR">
+                Levar os dados para um banco compartilhado, para que vários vendedores usem o mesmo histórico,
+                e adicionar login para cada um.
+            </p>
+            <p lang="en">
+                Move the data to a shared database so several salespeople can use the same history,
+                and add a login for each of them.
+            </p>
+        </div>
+
+        <div class="case-cta fade-up">
+            <a href="https://github.com/Accelerator13/Orcamento" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> <span lang="pt-BR">Ver o código no GitHub</span><span lang="en">View the code on GitHub</span>
+            </a>
+            <a href="index.html#projetos" class="btn btn-outline">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> <span lang="pt-BR">Outros projetos</span><span lang="en">Other projects</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-copy">© 2026 · Alexandre Pereira de Paula</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
