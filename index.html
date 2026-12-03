@@ -4,7 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfólio de Alexandre Pereira de Paula - Desenvolvedor Full Stack em formação">
-    
+    <meta name="theme-color" content="#0a0a0f">
+
+    <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alexandre Pereira | Dev Full Stack">
+    <meta property="og:description" content="Dev Full Stack em formação · Uberlândia, MG. Projetos em HTML, CSS, JavaScript e Node.js.">
+    <meta property="og:url" content="https://portfolio-alexande051198.netlify.app/">
+    <meta property="og:image" content="https://portfolio-alexande051198.netlify.app/perfil.jpg">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b5cf0'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -40,7 +52,8 @@
                 <p class="hero-sub">// Dev Full Stack em formação &nbsp;·&nbsp; Uberlândia, MG</p>
                 <p class="hero-desc">
                     Apaixonado por tecnologia desde criança, hoje acadêmico de TI pela Unintese. 
-                    Construindo soluções web modernas com HTML, CSS e JavaScript — sempre aprendendo, sempre evoluindo.
+                    Construo aplicações web com HTML, CSS, JavaScript e Node.js — incluindo um sistema
+                    de orçamentos com IA feito para a empresa onde trabalho.
                 </p>
                 <div class="hero-actions">
                     <a href="#projetos" class="btn btn-primary">
@@ -67,7 +80,7 @@
             <div class="sobre-card fade-up">
                 <h3><i class="fas fa-user-astronaut"></i> Apresentação</h3>
                 <p>
-                    Olá! Sou o Alexandre — vendedor de tecnologia na Online e acadêmico de TI 
+                    Olá! Sou o Alexandre — vendedor de tecnologia na Online Shopping e acadêmico de TI 
                     pela Unintese (2º semestre). Desde criança sou curioso: desmontava computadores 
                     sem saber montá-los de volta, pesquisava, aprendia. Esse espírito ainda me move.
                 </p>
@@ -94,8 +107,8 @@
                 <span class="lbl">Semestre TI</span>
             </div>
             <div class="stat-box fade-up">
-                <span class="num">5+</span>
-                <span class="lbl">Tecnologias</span>
+                <span class="num">5</span>
+                <span class="lbl">Projetos no GitHub</span>
             </div>
             <div class="stat-box fade-up">
                 <span class="num">∞</span>
@@ -124,27 +137,17 @@
             <div class="skill-card fade-up">
                 <span class="skill-icon">⚡</span>
                 <div class="skill-name">JavaScript</div>
-                <div class="skill-level">Beginner</div>
+                <div class="skill-level">DOM · localStorage · PWA</div>
             </div>
-             <div class="skill-card fade-up">
+            <div class="skill-card fade-up">
+                <span class="skill-icon">🟢</span>
+                <div class="skill-name">Node.js</div>
+                <div class="skill-level">Express · APIs</div>
+            </div>
+            <div class="skill-card fade-up">
                 <span class="skill-icon">🐍</span>
                 <div class="skill-name">Python</div>
-                <div class="skill-level">Beginner</div>
-            </div>
-            <div class="skill-card fade-up">
-                <span class="skill-icon">🖥️</span>
-                <div class="skill-name">Montagem PC</div>
-                <div class="skill-level">Hardware</div>
-            </div>
-            <div class="skill-card fade-up">
-                <span class="skill-icon">📊</span>
-                <div class="skill-name">Excel</div>
-                <div class="skill-level">Planilhas</div>
-            </div>
-            <div class="skill-card fade-up">
-                <span class="skill-icon">📝</span>
-                <div class="skill-name">Word</div>
-                <div class="skill-level">Documentação</div>
+                <div class="skill-level">Estudando</div>
             </div>
             <div class="skill-card fade-up">
                 <span class="skill-icon">🔧</span>
@@ -152,115 +155,126 @@
                 <div class="skill-level">Controle de versão</div>
             </div>
         </div>
+        <p class="skills-extra fade-up">
+            <span>Também:</span> montagem e manutenção de PCs · Excel · Word · vendas de tecnologia
+        </p>
     </section>
 
     <!-- PROJETOS -->
-    <!-- PROJETOS -->
-<section id="projetos">
-    <p class="section-label fade-up">03. projetos</p>
-    <h2 class="fade-up">O que <span class="dim">já construí</span></h2>
-    <div class="divider fade-up"></div>
+    <section id="projetos">
+        <p class="section-label fade-up">03. projetos</p>
+        <h2 class="fade-up">O que <span class="dim">já construí</span></h2>
+        <div class="divider fade-up"></div>
 
-    <div class="projects-grid">
-        <!-- Projeto 1 -->
-        <a class="project-card fade-up" href="https://github.com/Gestao-de-Performance/site-desenvolvido-em-aula-Accelerator13" target="_blank" rel="noopener">
-            <div class="project-header">
-                <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Site Desenvolvido em Aula</h3>
-            <p>Projeto web desenvolvido durante as aulas, aplicando conceitos de HTML e CSS na prática.</p>
-            <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-            </div>
-        </a>
+        <!--
+            DICA: quando publicar cada projeto (GitHub Pages / Netlify), troque o
+            link do card pelo link do site ao vivo e deixe o GitHub no ícone ↗.
+        -->
+        <div class="projects-grid">
+            <!-- Projeto em destaque -->
+            <a class="project-card project-featured fade-up" href="https://github.com/Accelerator13/Orcamento" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <span class="project-badge">Em uso real</span>
+                </div>
+                <h3>Sistema de Orçamentos com IA</h3>
+                <p>
+                    Ferramenta interna para a loja de informática onde trabalho: monta orçamentos a partir
+                    de um catálogo de produtos, busca dados da empresa pelo CNPJ, guarda histórico e gera
+                    mensagens para o cliente com IA (Gemini). A chave da API fica protegida num servidor
+                    Node/Express, com testes automatizados.
+                </p>
+                <div class="project-tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">API de IA</span>
+                    <span class="tag">Testes</span>
+                </div>
+            </a>
 
-        <!-- Projeto 2 -->
-        <a class="project-card fade-up" href="https://github.com/Accelerator13/Accelerator" target="_blank" rel="noopener">
-            <div class="project-header">
-                <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Site Desenvolvido Para o Canal</h3>
-            <p>Projeto web desenvolvido, aplicando conceitos de HTML e CSS na prática.</p>
-            <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-            </div>
-        </a>
+            <a class="project-card fade-up" href="https://github.com/Accelerator13/Estoque" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-boxes-stacked"></i></div>
+                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                </div>
+                <h3>Controle de Estoque</h3>
+                <p>Cadastro de produtos com busca e filtros, histórico de movimentações, alerta de estoque baixo, bloqueio por PIN e backup em JSON. Os dados ficam salvos no navegador.</p>
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">localStorage</span>
+                    <span class="tag">HTML/CSS</span>
+                </div>
+            </a>
 
-        <!-- Projeto 3 -->
-        <a class="project-card fade-up" href="https://github.com/Accelerator13/calculadora-simples" target="_blank" rel="noopener">
-            <div class="project-header">
-                <div class="project-icon"><i class="fas fa-calculator"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Calculadora Simples</h3>
-            <p>Calculadora funcional construída com JavaScript, praticando lógica de programação e manipulação do DOM.</p>
-            <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-            </div>
-        </a>
+            <a class="project-card fade-up" href="https://github.com/Accelerator13/Gerenciador_Tarefas" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-list-check"></i></div>
+                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                </div>
+                <h3>Gerenciador de Tarefas</h3>
+                <p>App de tarefas com prioridades, filtros, barra de progresso e tema claro/escuro. Instalável no celular e funciona offline (PWA).</p>
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">PWA</span>
+                    <span class="tag">localStorage</span>
+                </div>
+            </a>
 
-        <!-- Projeto 4 -->
-        <a class="project-card fade-up" href="https://github.com/Accelerator13/Gerenciador_Tarefas" target="_blank" rel="noopener">
-            <div class="project-header">
-                <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Gerenciador de Tarefas</h3>
-            <p>Aplicação interativa para organização de rotina, permitindo a criação, exclusão e marcação de tarefas concluídas com manipulação dinâmica do DOM.</p>
-            <div class="project-tags">
-                <span class="tag">Python</span>
-            </div>
-        </a>
+            <a class="project-card fade-up" href="https://github.com/Accelerator13/calculadora-simples" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-calculator"></i></div>
+                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                </div>
+                <h3>Calculadora</h3>
+                <p>Calculadora com as quatro operações, troca de operador, limite de dígitos e tratamento de erro (como divisão por zero).</p>
+                <div class="project-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">DOM</span>
+                </div>
+            </a>
 
-<!-- Projeto 5 -->
-        <a class="project-card fade-up" href="https://github.com/Accelerator13/Orcamento" target="_blank" rel="noopener">
-            <div class="project-header">
-               <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Orçamento</h3>
-            <p>sistema de Orçamento para uma loja de informática construída com JavaScript, praticando lógica de programação e manipulação do DOM.</p>
-            <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-            </div>
-        </a>
+            <a class="project-card fade-up" href="https://github.com/Gestao-de-Performance/site-desenvolvido-em-aula-Accelerator13" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                </div>
+                <h3>Site Desenvolvido em Aula</h3>
+                <p>Primeiro site da faculdade: estrutura semântica em HTML e layout com CSS.</p>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+            </a>
 
-        <!-- Projeto 6 -->
-        <a class="project-card fade-up" href="https://github.com/Accelerator13/Estoque" target="_blank" rel="noopener">
-            <div class="project-header">
-               <div class="project-icon"><i class="fas fa-globe"></i></div>
-                <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
-            </div>
-            <h3>Estoque</h3>
-           <p>Sistema para gerenciamento de produtos e controle de inventário, focado em operações comerciais. Desenvolvido para praticar lógica de programação, persistência de dados local e manipulação dinâmica do DOM.</p>
-            <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-            </div>
-        </a>
+            <!--
+                O repositório github.com/Accelerator13/Accelerator não está público
+                (o link dava 404). Torne-o público e descomente este card.
 
-        <!-- Em breve -->
-        <div class="project-card fade-up" style="border-style: dashed; cursor: default;">
-            <div class="project-header">
-                <div class="project-icon" style="background: rgba(255,255,255,0.03);"><i class="fas fa-plus" style="color: var(--muted);"></i></div>
-            </div>
-            <h3 style="color: var(--muted);">Em breve...</h3>
-            <p>Novos projetos sendo desenvolvidos. Acompanhe meu GitHub para ficar por dentro!</p>
-            <div class="project-tags">
-                <span class="tag" style="opacity:0.5;">?</span>
+            <a class="project-card fade-up" href="https://github.com/Accelerator13/Accelerator" target="_blank" rel="noopener">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-globe"></i></div>
+                    <i class="fas fa-arrow-up-right-from-square project-link-icon"></i>
+                </div>
+                <h3>Site do Canal Accelerator</h3>
+                <p>Descreva aqui o que o site faz e para quem ele é.</p>
+                <div class="project-tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+            </a>
+            -->
+
+            <!-- Em breve -->
+            <div class="project-card project-soon fade-up">
+                <div class="project-header">
+                    <div class="project-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <h3>Em breve...</h3>
+                <p>Novos projetos sendo desenvolvidos. Acompanhe meu GitHub para ficar por dentro!</p>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- CONTATO / FOOTER -->
     <footer id="contato">

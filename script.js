@@ -4,6 +4,14 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   0. PREFERÊNCIAS DO USUÁRIO
+   Quem ativou "reduzir movimento" no sistema não recebe partículas,
+   cursor animado, efeito de digitação nem inclinação 3D dos cards.
+   -------------------------------------------------------------------------- */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+/* --------------------------------------------------------------------------
    1. INTERSECTION OBSERVER — Fade-up animations
    -------------------------------------------------------------------------- */
 const observer = new IntersectionObserver(
@@ -50,6 +58,7 @@ window.addEventListener('scroll', () => {
 /* --------------------------------------------------------------------------
    3. CUSTOM MAGNETIC CURSOR
    -------------------------------------------------------------------------- */
+if (!isTouch && !reduceMotion) {
 const cursor = document.createElement('div');
 const cursorDot = document.createElement('div');
 
@@ -86,9 +95,16 @@ document.body.appendChild(cursorDot);
 
 let mouseX = 0, mouseY = 0;
 let ringX = 0, ringY = 0;
-let isMobile = window.matchMedia('(pointer: coarse)').matches;
 
-if (!isMobile) {
+// Começa escondido até o mouse se mexer (evita o anel parado no canto da tela)
+cursor.style.opacity = '0';
+cursorDot.style.opacity = '0';
+document.addEventListener('mousemove', () => {
+  cursor.style.opacity = '1';
+  cursorDot.style.opacity = '1';
+}, { once: true });
+
+{
   document.documentElement.style.cursor = 'none';
 
   document.addEventListener('mousemove', (e) => {
@@ -138,12 +154,16 @@ if (!isMobile) {
     cursorDot.style.opacity = '1';
   });
 }
+}
 
 /* --------------------------------------------------------------------------
    4. TYPEWRITER EFFECT — Hero subtitle
    -------------------------------------------------------------------------- */
 const heroSub = document.querySelector('.hero-sub');
-if (heroSub) {
+if (heroSub && reduceMotion) {
+  heroSub.style.borderRight = 'none'; // texto fixo, sem cursor piscando
+}
+if (heroSub && !reduceMotion) {
   const phrases = [
     '// Dev Full Stack em formação · Uberlândia, MG',
     '// Amante de tecnologia desde criança',
@@ -214,7 +234,7 @@ if (heroSub) {
    5. CANVAS PARTICLE CONSTELLATION — Hero background
    -------------------------------------------------------------------------- */
 const heroEl = document.querySelector('.hero');
-if (heroEl) {
+if (heroEl && !reduceMotion) {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = `
     position: absolute;
@@ -332,7 +352,16 @@ if (heroEl) {
     }
   };
 
+  // Só anima enquanto o hero está na tela (economiza CPU/bateria)
+  let heroVisible = true;
+  new IntersectionObserver(([entry]) => {
+    const wasVisible = heroVisible;
+    heroVisible = entry.isIntersecting;
+    if (heroVisible && !wasVisible) requestAnimationFrame(animate);
+  }).observe(heroEl);
+
   const animate = () => {
+    if (!heroVisible) return;
     ctx.clearRect(0, 0, canvasW, canvasH);
     particles.forEach((p) => {
       p.update();
@@ -406,7 +435,9 @@ document.querySelectorAll('.stat-box .num').forEach((el) => {
 /* --------------------------------------------------------------------------
    7. 3D TILT EFFECT — Project & skill cards
    -------------------------------------------------------------------------- */
-const tiltCards = document.querySelectorAll('.project-card, .sobre-card');
+const tiltCards = (isTouch || reduceMotion)
+  ? []
+  : document.querySelectorAll('.project-card:not(.project-soon), .sobre-card');
 
 tiltCards.forEach((card) => {
   card.addEventListener('mousemove', (e) => {
@@ -438,7 +469,8 @@ tiltCards.forEach((card) => {
   card.addEventListener('mouseleave', () => {
     card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
     card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, background 0.5s';
-    card.style.background = 'var(--card-bg)';
+    // '' devolve o fundo definido no CSS (antes o degradê do card sumia aqui)
+    card.style.background = '';
   });
 });
 

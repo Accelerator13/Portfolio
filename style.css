@@ -555,6 +555,63 @@ h1 {
   font-family: 'Space Mono', monospace;
 }
 
+/* Projeto em destaque ocupa a linha inteira em telas largas */
+.project-featured {
+  grid-column: 1 / -1;
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.project-featured p {
+  max-width: 760px;
+}
+
+.project-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.08);
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+}
+
+.project-soon {
+  border-style: dashed;
+  cursor: default;
+}
+
+.project-soon h3 { color: var(--muted); }
+
+.project-soon .project-icon {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+}
+
+/* Habilidades extras (fora do foco de dev) */
+.skills-extra {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.skills-extra span {
+  color: var(--accent2);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 /* ==========================================================================
    FOOTER & CONTATO
    ========================================================================== */
@@ -625,6 +682,22 @@ footer {
 .fade-up.visible {
   opacity: 1;
   transform: none;
+}
+
+/* Respeita quem pediu "reduzir movimento" no sistema */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ==========================================================================

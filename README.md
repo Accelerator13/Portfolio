@@ -1,35 +1,61 @@
-# 🚀 Portfolio - [Alexandre Pereira de Paula]
+# Portfólio — Alexandre Pereira de Paula
 
-Este é o meu portfólio profissional, desenvolvido para demonstrar minhas habilidades em desenvolvimento Full Stack, com foco em tecnologias modernas e performance.
+Meu portfólio pessoal: quem sou, o que estudo e os projetos que já construí.
 
-[https://portfolio-alexande051198.netlify.app]
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-O projeto foi construído utilizando a stack **React + TypeScript**, focando em produtividade e tipagem forte:
-
-*   **Frontend:** React.js, Tailwind CSS (Design Responsivo)
-*   **Linguagem:** TypeScript (Segurança de tipos)
-*   **Ferramentas:** Vite, Lucide Icons (Ícones)
-*   **Deploy:** Netlify / Vercel
+🔗 **Ver online:** https://portfolio-alexande051198.netlify.app
 
 ---
 
-## 🧠 Desafios e Aprendizados
+## 🛠️ Tecnologias
 
-Neste projeto, foquei em resolver dois problemas principais:
-1.  **Arquitetura Escalável:** Organizei o código em componentes menores e reutilizáveis, facilitando a manutenção.
-2.  **Performance:** Otimizei o carregamento de ativos e utilizei classes utilitárias do Tailwind para garantir um CSS enxuto.
+Feito **sem frameworks**, só com a base da web, para praticar os fundamentos:
 
----
+- **HTML5** semântico
+- **CSS3**: variáveis, Grid, Flexbox, `clamp()` para tipografia fluida, media queries
+- **JavaScript** puro (sem bibliotecas)
+- **Font Awesome** (ícones) e **Google Fonts** (Sora e Space Mono)
+- Deploy na **Netlify**
 
-## 📂 Estrutura do Projeto
+## ✨ O que tem de interessante no código
+
+Tudo em `script.js`, escrito à mão:
+
+- **Constelação de partículas** em `<canvas>` no topo da página, que se afastam do mouse. A animação pausa quando o topo sai da tela, para economizar CPU.
+- **Efeito de digitação** alternando frases no subtítulo.
+- **Cursor personalizado** que segue o mouse com suavização (interpolação linear) e cresce sobre links.
+- **Animações ao rolar** com `IntersectionObserver` (elementos surgem ao entrar na tela).
+- **Contadores animados** com *easing* na seção "Sobre".
+- **Inclinação 3D** nos cards, calculada a partir da posição do mouse.
+- **Menu que destaca a seção atual** enquanto você rola.
+- **Barra de progresso** de leitura no topo.
+
+## ♿ Acessibilidade e desempenho
+
+- Quem ativa **"reduzir movimento"** no sistema (`prefers-reduced-motion`) recebe a página sem partículas, cursor animado, digitação ou inclinação.
+- Em telas de toque o cursor personalizado e a inclinação 3D são desativados.
+- Foco visível para quem navega pelo teclado.
+- Layout responsivo do celular ao desktop.
+
+## 📂 Estrutura
+
 ```text
-src/
- ├── assets/      # Imagens e vetores
- ├── components/  # Componentes reutilizáveis (Botões, Cards, Nav)
- ├── hooks/       # Lógica customizada de React
- ├── styles/      # Configurações globais de CSS/Tailwind
- └── main.tsx     # Ponto de entrada da aplicação
+Portfolio/
+ ├── index.html   # Conteúdo e estrutura da página
+ ├── style.css    # Estilos, layout e responsividade
+ ├── script.js    # Interações e animações
+ └── perfil.jpg   # Foto de perfil
+```
+
+## 💻 Como rodar
+
+Não precisa instalar nada: clone o repositório e abra o `index.html` no navegador.
+
+```bash
+git clone https://github.com/Accelerator13/Portfolio.git
+```
+
+## 📫 Contato
+
+- LinkedIn: [alexandre-pereira-3a41b81a2](https://www.linkedin.com/in/alexandre-pereira-3a41b81a2)
+- GitHub: [Accelerator13](https://github.com/Accelerator13)
+- E-mail: alexandregrande782@gmail.com
