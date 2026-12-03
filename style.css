@@ -555,14 +555,53 @@ h1 {
   font-family: 'Space Mono', monospace;
 }
 
+/* Captura de tela do projeto, encostada nas bordas do card */
+.project-card { overflow: hidden; }
+
+.project-thumb {
+  width: calc(100% + 4rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  margin: -2rem -2rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-thumb { transform: scale(1.03); }
+
 /* Projeto em destaque ocupa a linha inteira em telas largas */
 .project-featured {
   grid-column: 1 / -1;
   border-color: rgba(192, 132, 252, 0.35);
 }
 
-.project-featured p {
-  max-width: 760px;
+@media (min-width: 900px) {
+  .project-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    column-gap: 2.5rem;
+    row-gap: 1rem;
+    align-content: center;
+  }
+
+  .project-featured > :not(.project-thumb) { grid-column: 2; }
+
+  .project-featured .project-thumb {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: calc(100% + 2rem);
+    height: calc(100% + 4rem);
+    min-height: 340px;
+    aspect-ratio: auto;
+    margin: -2rem 0 -2rem -2rem;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
 }
 
 .project-badge {

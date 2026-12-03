@@ -166,8 +166,8 @@ if (heroSub && reduceMotion) {
 if (heroSub && !reduceMotion) {
   const phrases = [
     '// Dev Full Stack em formação · Uberlândia, MG',
-    '// Amante de tecnologia desde criança',
-    '// Sempre aprendendo, sempre evoluindo',
+    '// Vendedor de tecnologia que programa',
+    '// JavaScript · Node.js · APIs de IA',
     '// Fã de jogos, animes e bom código',
   ];
 

@@ -43,7 +43,8 @@ Portfolio/
  ├── index.html   # Conteúdo e estrutura da página
  ├── style.css    # Estilos, layout e responsividade
  ├── script.js    # Interações e animações
- └── perfil.jpg   # Foto de perfil
+ ├── perfil.jpg   # Foto de perfil
+ └── projetos/    # Capturas de tela dos projetos (.webp)
 ```
 
 ## 💻 Como rodar
