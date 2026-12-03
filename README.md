@@ -71,6 +71,6 @@ git clone https://github.com/Accelerator13/Portfolio.git
 
 ## 📫 Contato
 
-- LinkedIn: [alexandre-pereira-3a41b81a2](https://www.linkedin.com/in/alexandre-pereira-3a41b81a2)
+- LinkedIn: [alexandre-pereira1318xd](https://www.linkedin.com/in/alexandre-pereira1318xd)
 - GitHub: [Accelerator13](https://github.com/Accelerator13)
 - E-mail: alexandregrande782@gmail.com

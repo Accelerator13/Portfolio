@@ -1144,3 +1144,17 @@ html[data-lang="en"] body [lang="pt-BR"] {
 
 #contato .section-label { margin-bottom: 1rem; }
 #contato h2 { margin-bottom: 1.5rem; }
+
+/* Link do currículo na seção de contato */
+.cv-line { margin-bottom: 1.5rem !important; }
+.cv-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent2);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(192, 132, 252, 0.5);
+  padding-bottom: 2px;
+}
+.cv-line a:hover { border-bottom-style: solid; }

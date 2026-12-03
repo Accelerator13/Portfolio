@@ -624,5 +624,5 @@ console.log('%cEsse portfólio foi feito com HTML, CSS e JS puro.', styles.text)
 console.log('%cSe você chegou aqui, provavelmente sabe o que está fazendo. 😄', styles.text);
 console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', styles.accent);
 console.log('%c🐙 GitHub: github.com/Accelerator13', styles.link);
-console.log('%c💼 LinkedIn: linkedin.com/in/alexandre-pereira-3a41b81a2', styles.link);
+console.log('%c💼 LinkedIn: linkedin.com/in/alexandre-pereira1318xd', styles.link);
 console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', styles.accent);
