@@ -15,7 +15,7 @@ Feito **sem frameworks**, só com a base da web, para praticar os fundamentos:
 - **JavaScript** puro (sem bibliotecas)
 - Ícones em **SVG** dentro do próprio HTML (desenhos do Font Awesome Free, CC BY 4.0), sem carregar arquivos externos
 - **Google Fonts** (Sora e Space Mono)
-- Deploy automático no **GitHub Pages** (GitHub Actions)
+- Publicado no **GitHub Pages**
 
 ## ✨ O que tem de interessante no código
 
