@@ -10,8 +10,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Alexandre Pereira | Dev Full Stack">
     <meta property="og:description" content="Dev Full Stack em formação · Uberlândia, MG. Projetos em HTML, CSS, JavaScript e Node.js.">
-    <meta property="og:url" content="https://portfolio-alexande051198.netlify.app/">
-    <meta property="og:image" content="https://portfolio-alexande051198.netlify.app/perfil.jpg">
+    <meta property="og:url" content="https://accelerator13.github.io/Portfolio/">
+    <meta property="og:image" content="https://accelerator13.github.io/Portfolio/perfil.jpg">
     <meta name="twitter:card" content="summary">
 
     <!-- Favicon -->
@@ -376,12 +376,10 @@
             </p>
 
             <!--
-                Formulário do Netlify Forms: as mensagens aparecem no painel da Netlify
-                (Site > Forms) e podem ser enviadas para o seu e-mail
-                (Site configuration > Notifications > Form submission notifications).
+                Formulário de contato: ao enviar, abre o app de e-mail de quem visita
+                com a mensagem já preenchida (o site é estático, no GitHub Pages).
             -->
-            <form class="contact-form" name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="empresa">
-                <input type="hidden" name="form-name" value="contato">
+            <form class="contact-form" name="contato" method="POST" action="mailto:alexandregrande782@gmail.com" enctype="text/plain">
                 <p class="hp-field">
                     <label>Não preencha / Don't fill: <input name="empresa" tabindex="-1" autocomplete="off"></label>
                 </p>

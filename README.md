@@ -2,7 +2,7 @@
 
 Meu portfólio pessoal: quem sou, o que estudo e os projetos que já construí. Em **português e inglês**.
 
-🔗 **Ver online:** https://portfolio-alexande051198.netlify.app
+🔗 **Ver online:** https://accelerator13.github.io/Portfolio/
 
 ---
 

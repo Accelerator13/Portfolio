@@ -557,53 +557,36 @@ const navObserver = new IntersectionObserver(
 sections.forEach((s) => navObserver.observe(s));
 
 /* --------------------------------------------------------------------------
-   9. FORMULÁRIO DE CONTATO — envio sem sair da página (Netlify Forms)
-   Se o JavaScript falhar, o formulário ainda funciona do jeito normal
-   e leva para obrigado.html.
+   9. FORMULÁRIO DE CONTATO — abre o app de e-mail com a mensagem preenchida
+   O site é estático (GitHub Pages), então não há servidor para receber o
+   formulário: montamos um link mailto: com assunto e corpo.
    -------------------------------------------------------------------------- */
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
   const statusEl = contactForm.querySelector('.form-status');
-  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const EMAIL = 'alexandregrande782@gmail.com';
   const MSG = {
     pt: {
-      sending: 'Enviando...',
-      ok: 'Mensagem enviada! Vou responder assim que possível.',
-      erro: 'Não consegui enviar agora. Tente de novo ou me chame no WhatsApp ou por e-mail.',
+      ok: 'Abrindo seu app de e-mail com a mensagem pronta. Se não abrir, me escreva em ' + EMAIL + '.',
+      assunto: 'Contato pelo portfólio',
     },
     en: {
-      sending: 'Sending...',
-      ok: "Message sent! I'll get back to you as soon as possible.",
-      erro: "Couldn't send it right now. Please try again or reach me on WhatsApp or by e-mail.",
+      ok: 'Opening your e-mail app with the message ready. If it does not open, write to ' + EMAIL + '.',
+      assunto: 'Contact from portfolio',
     },
   };
 
-  const setStatus = (key, type = '') => {
-    statusEl.textContent = MSG[currentLang][key];
-    statusEl.className = `form-status ${type}`;
-  };
-
-  contactForm.addEventListener('submit', async (e) => {
+  contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    submitBtn.disabled = true;
-    setStatus('sending');
-
-    try {
-      const body = new URLSearchParams(new FormData(contactForm)).toString();
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      contactForm.reset();
-      setStatus('ok', 'ok');
-    } catch (err) {
-      console.error('Erro ao enviar o formulário:', err);
-      setStatus('erro', 'erro');
-    } finally {
-      submitBtn.disabled = false;
-    }
+    const dados = new FormData(contactForm);
+    if (dados.get('empresa')) return; // campo-armadilha para robôs
+    const textos = MSG[currentLang];
+    const corpo = `${dados.get('mensagem')}\n\n— ${dados.get('nome')} (${dados.get('email')})`;
+    const assunto = `${textos.assunto}: ${dados.get('nome')}`;
+    window.location.href =
+      `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    statusEl.textContent = textos.ok;
+    statusEl.className = 'form-status ok';
   });
 }
 
