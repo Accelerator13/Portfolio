@@ -15,7 +15,7 @@ Feito **sem frameworks**, só com a base da web, para praticar os fundamentos:
 - **JavaScript** puro (sem bibliotecas)
 - Ícones em **SVG** dentro do próprio HTML (desenhos do Font Awesome Free, CC BY 4.0), sem carregar arquivos externos
 - **Google Fonts** (Sora e Space Mono)
-- Deploy e formulário de contato na **Netlify**
+- Deploy automático no **GitHub Pages** (GitHub Actions)
 
 ## ✨ O que tem de interessante no código
 
@@ -29,7 +29,7 @@ Tudo em `script.js`, escrito à mão:
 - **Contadores animados** com *easing* na seção "Sobre".
 - **Inclinação 3D** nos cards, calculada a partir da posição do mouse.
 - **Menu que destaca a seção atual** e **barra de progresso** de leitura.
-- **Formulário de contato** (Netlify Forms) enviado sem recarregar a página, com proteção contra spam (*honeypot*). Se o JavaScript falhar, ele ainda funciona do jeito tradicional.
+- **Formulário de contato** que abre o app de e-mail de quem visita com a mensagem já preenchida, com proteção contra spam (*honeypot*).
 
 ## 📄 Páginas
 
@@ -67,7 +67,7 @@ Não precisa instalar nada: clone o repositório e abra o `index.html` no navega
 git clone https://github.com/Accelerator13/Portfolio.git
 ```
 
-> O formulário de contato só envia de verdade quando o site está publicado na Netlify.
+> O formulário de contato monta um link `mailto:`, então funciona em qualquer hospedagem estática.
 
 ## 📫 Contato
 
