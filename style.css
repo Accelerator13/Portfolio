@@ -861,8 +861,22 @@ html[data-lang="en"] body [lang="pt-BR"] {
 
 .project-card:hover .project-more { text-decoration: underline; }
 
+/* Botões dentro do card em destaque (baixar / ver código) */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.btn-sm {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.82rem;
+  box-shadow: none;
+}
+
 @media (min-width: 900px) {
-  .project-featured .project-thumb { grid-row: 1 / span 5; }
+  .project-featured .project-thumb { grid-row: 1 / span 6; }
 }
 
 /* ==========================================================================
